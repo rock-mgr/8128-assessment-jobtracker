@@ -2,7 +2,7 @@ import { Link } from 'wouter';
 import ApplicationCard from '../components/ApplicationCard.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
 
-export default function DashboardPage({ applications }) {
+export default function DashboardPage({ applications, onTogglePriority }) {
   const activeCount = applications.filter((application) =>
     ['Applied', 'Interview'].includes(application.status),
   ).length;
@@ -49,7 +49,10 @@ export default function DashboardPage({ applications }) {
           <div className="row g-3">
             {latestApplications.map((application) => (
               <div className="col-12 col-lg-4" key={application.id}>
-                <ApplicationCard application={application} />
+                <ApplicationCard
+                  application={application}
+                  onTogglePriority={onTogglePriority}
+                />
               </div>
             ))}
           </div>

@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
 import ApplicationCard from '../components/ApplicationCard.jsx';
+import ApplicationCalendar from '../components/ApplicationCalendar.jsx';
+import AIFocusCoach from '../components/AIFocusCoach.jsx';
 
-export default function ApplicationsPage({ applications, setApplications }) {
+export default function ApplicationsPage({ applications, setApplications, onTogglePriority }) {
   const [searchText, setSearchText] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
+  const [activeDate, setActiveDate] = useState('');
+  const [selectedDate, setSelectedDate] = useState('');
 
   const filteredApplications = applications.filter((application) => {
     const searchMatch = `${application.company} ${application.jobTitle}`
@@ -63,20 +67,48 @@ export default function ApplicationsPage({ applications, setApplications }) {
         </div>
       </section>
 
-      {filteredApplications.length === 0 ? (
-        <div className="empty-state card border-0 p-5 text-center">
-          <h2 className="h5">No matching applications</h2>
-          <p className="text-secondary mb-0">Try another search or status filter.</p>
-        </div>
-      ) : (
-        <div className="row g-3">
-          {filteredApplications.map((application) => (
-            <div className="col-12 col-md-6 col-xl-4" key={application.id}>
-              <ApplicationCard application={application} onDelete={handleDelete} />
+      <div className="row g-4 align-items-start">
+        <section className="col-12 col-xl-8" aria-label="Job applications">
+          {filteredApplications.length === 0 ? (
+            <div className="empty-state card border-0 p-5 text-center">
+              <h2 className="h5">No matching applications</h2>
+              <p className="text-secondary mb-0">Try another search or status filter.</p>
             </div>
-          ))}
-        </div>
-      )}
+          ) : (
+            <div className="row g-3">
+              {filteredApplications.map((application) => {
+                const focusDate = activeDate || selectedDate;
+                return (
+                  <div className="col-12 col-md-6" key={application.id}>
+                    <ApplicationCard
+                      application={application}
+                      onDelete={handleDelete}
+                      onTogglePriority={onTogglePriority}
+                      highlighted={Boolean(focusDate) && application.dateApplied === focusDate}
+                      onDateFocus={setActiveDate}
+                      onDateBlur={() => setActiveDate('')}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        <aside className="col-12 col-xl-4 application-sidebar">
+          <ApplicationCalendar
+            applications={applications}
+            activeDate={activeDate}
+            selectedDate={selectedDate}
+            onHoverDate={setActiveDate}
+            onSelectDate={setSelectedDate}
+          />
+          <AIFocusCoach
+            applications={applications}
+            onTogglePriority={onTogglePriority}
+          />
+        </aside>
+      </div>
     </>
   );
 }

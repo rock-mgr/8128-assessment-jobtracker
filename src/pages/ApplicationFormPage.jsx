@@ -8,6 +8,7 @@ const blankApplication = {
   dateApplied: new Date().toISOString().slice(0, 10),
   location: '',
   notes: '',
+  isPriority: false,
 };
 
 export default function ApplicationFormPage({ applicationId, applications, setApplications }) {

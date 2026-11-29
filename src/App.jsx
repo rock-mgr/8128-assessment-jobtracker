@@ -26,6 +26,16 @@ export default function App() {
       });
   }, [setApplications]);
 
+  function handleTogglePriority(applicationId) {
+    setApplications((currentApplications) =>
+      currentApplications.map((application) =>
+        application.id === applicationId
+          ? { ...application, isPriority: !application.isPriority }
+          : application,
+      ),
+    );
+  }
+
   if (isLoading) {
     return <main className="container py-5">Loading applications…</main>;
   }
@@ -40,13 +50,19 @@ export default function App() {
       <main className="container app-main py-4 py-lg-5">
         <Switch>
           <Route path="/">
-            {() => <DashboardPage applications={applications} />}
+            {() => (
+              <DashboardPage
+                applications={applications}
+                onTogglePriority={handleTogglePriority}
+              />
+            )}
           </Route>
           <Route path="/applications">
             {() => (
               <ApplicationsPage
                 applications={applications}
                 setApplications={setApplications}
+                onTogglePriority={handleTogglePriority}
               />
             )}
           </Route>

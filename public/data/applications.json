@@ -6,7 +6,8 @@
     "status": "Interview",
     "dateApplied": "2026-11-18",
     "location": "Singapore",
-    "notes": "Technical interview scheduled."
+    "notes": "Technical interview scheduled.",
+    "isPriority": true
   },
   {
     "id": "app-1002",
@@ -15,7 +16,8 @@
     "status": "Applied",
     "dateApplied": "2026-11-14",
     "location": "Outram, Singapore",
-    "notes": "Applied through the company careers page."
+    "notes": "Applied through the company careers page.",
+    "isPriority": false
   },
   {
     "id": "app-1003",
@@ -24,7 +26,8 @@
     "status": "Offer",
     "dateApplied": "2026-11-10",
     "location": "Singapore",
-    "notes": "Offer received; reviewing the details."
+    "notes": "Offer received; reviewing the details.",
+    "isPriority": false
   },
   {
     "id": "app-1004",
@@ -33,6 +36,7 @@
     "status": "Rejected",
     "dateApplied": "2026-11-06",
     "location": "Remote",
-    "notes": "Received an update from the recruiter."
+    "notes": "Received an update from the recruiter.",
+    "isPriority": false
   }
 ]
