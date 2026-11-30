@@ -1,14 +1,27 @@
 import { useState } from 'react';
+import { useAtom } from 'jotai';
 import { Link } from 'wouter';
+import { applicationsAtom } from '../state/applicationsAtom.js';
 import ApplicationCard from '../components/ApplicationCard.jsx';
 import ApplicationCalendar from '../components/ApplicationCalendar.jsx';
 import AIFocusCoach from '../components/AIFocusCoach.jsx';
 
-export default function ApplicationsPage({ applications, setApplications, onTogglePriority }) {
+export default function ApplicationsPage() {
+  const [applications, setApplications] = useAtom(applicationsAtom);
   const [searchText, setSearchText] = useState('');
   const [selectedStatus, setSelectedStatus] = useState('All');
   const [activeDate, setActiveDate] = useState('');
   const [selectedDate, setSelectedDate] = useState('');
+
+  function handleTogglePriority(applicationId) {
+    setApplications((currentApplications) =>
+      currentApplications.map((application) =>
+        application.id === applicationId
+          ? { ...application, isPriority: !application.isPriority }
+          : application,
+      ),
+    );
+  }
 
   const filteredApplications = applications.filter((application) => {
     const searchMatch = `${application.company} ${application.jobTitle}`
@@ -21,7 +34,9 @@ export default function ApplicationsPage({ applications, setApplications, onTogg
   function handleDelete(applicationId) {
     const confirmed = window.confirm('Delete this job application?');
     if (confirmed) {
-      setApplications(applications.filter((application) => application.id !== applicationId));
+      setApplications((currentApplications) =>
+        currentApplications.filter((application) => application.id !== applicationId),
+      );
     }
   }
 
@@ -83,7 +98,7 @@ export default function ApplicationsPage({ applications, setApplications, onTogg
                     <ApplicationCard
                       application={application}
                       onDelete={handleDelete}
-                      onTogglePriority={onTogglePriority}
+                      onTogglePriority={handleTogglePriority}
                       highlighted={Boolean(focusDate) && application.dateApplied === focusDate}
                       onDateFocus={setActiveDate}
                       onDateBlur={() => setActiveDate('')}
@@ -105,7 +120,7 @@ export default function ApplicationsPage({ applications, setApplications, onTogg
           />
           <AIFocusCoach
             applications={applications}
-            onTogglePriority={onTogglePriority}
+            onTogglePriority={handleTogglePriority}
           />
         </aside>
       </div>

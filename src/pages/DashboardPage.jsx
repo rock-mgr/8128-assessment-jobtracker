@@ -1,8 +1,22 @@
+import { useAtom } from 'jotai';
 import { Link } from 'wouter';
+import { applicationsAtom } from '../state/applicationsAtom.js';
 import ApplicationCard from '../components/ApplicationCard.jsx';
 import SummaryCard from '../components/SummaryCard.jsx';
 
-export default function DashboardPage({ applications, onTogglePriority }) {
+export default function DashboardPage() {
+  const [applications, setApplications] = useAtom(applicationsAtom);
+
+  function handleTogglePriority(applicationId) {
+    setApplications((currentApplications) =>
+      currentApplications.map((application) =>
+        application.id === applicationId
+          ? { ...application, isPriority: !application.isPriority }
+          : application,
+      ),
+    );
+  }
+
   const activeCount = applications.filter((application) =>
     ['Applied', 'Interview'].includes(application.status),
   ).length;
@@ -51,7 +65,7 @@ export default function DashboardPage({ applications, onTogglePriority }) {
               <div className="col-12 col-lg-4" key={application.id}>
                 <ApplicationCard
                   application={application}
-                  onTogglePriority={onTogglePriority}
+                  onTogglePriority={handleTogglePriority}
                 />
               </div>
             ))}

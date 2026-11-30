@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
+import { useAtom } from 'jotai';
 import axios from 'axios';
 import { Route, Switch } from 'wouter';
+import { applicationsAtom } from './state/applicationsAtom.js';
 import Navbar from './components/Navbar.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
 import ApplicationsPage from './pages/ApplicationsPage.jsx';
@@ -8,7 +10,7 @@ import ApplicationFormPage from './pages/ApplicationFormPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 export default function App() {
-  const [applications, setApplications] = useState([]);
+  const [, setApplications] = useAtom(applicationsAtom);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
@@ -26,16 +28,6 @@ export default function App() {
       });
   }, [setApplications]);
 
-  function handleTogglePriority(applicationId) {
-    setApplications((currentApplications) =>
-      currentApplications.map((application) =>
-        application.id === applicationId
-          ? { ...application, isPriority: !application.isPriority }
-          : application,
-      ),
-    );
-  }
-
   if (isLoading) {
     return <main className="container py-5">Loading applications…</main>;
   }
@@ -50,37 +42,17 @@ export default function App() {
       <main className="container app-main py-4 py-lg-5">
         <Switch>
           <Route path="/">
-            {() => (
-              <DashboardPage
-                applications={applications}
-                onTogglePriority={handleTogglePriority}
-              />
-            )}
+            {() => <DashboardPage />}
           </Route>
           <Route path="/applications">
-            {() => (
-              <ApplicationsPage
-                applications={applications}
-                setApplications={setApplications}
-                onTogglePriority={handleTogglePriority}
-              />
-            )}
+            {() => <ApplicationsPage />}
           </Route>
           <Route path="/applications/new">
-            {() => (
-              <ApplicationFormPage
-                applications={applications}
-                setApplications={setApplications}
-              />
-            )}
+            {() => <ApplicationFormPage />}
           </Route>
           <Route path="/applications/:id/edit">
             {(params) => (
-              <ApplicationFormPage
-                applicationId={params.id}
-                applications={applications}
-                setApplications={setApplications}
-              />
+              <ApplicationFormPage applicationId={params.id} />
             )}
           </Route>
           <Route component={NotFoundPage} />

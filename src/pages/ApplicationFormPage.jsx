@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { useAtom } from 'jotai';
 import { Link, useLocation } from 'wouter';
+import { applicationsAtom } from '../state/applicationsAtom.js';
 
 const blankApplication = {
   company: '',
@@ -11,8 +13,9 @@ const blankApplication = {
   isPriority: false,
 };
 
-export default function ApplicationFormPage({ applicationId, applications, setApplications }) {
+export default function ApplicationFormPage({ applicationId }) {
   const [, setLocation] = useLocation();
+  const [applications, setApplications] = useAtom(applicationsAtom);
   const existingApplication = applications.find((application) => application.id === applicationId);
   const isEditing = Boolean(applicationId);
   const [formValues, setFormValues] = useState(existingApplication || blankApplication);
@@ -26,13 +29,14 @@ export default function ApplicationFormPage({ applicationId, applications, setAp
     event.preventDefault();
 
     if (isEditing) {
-      const updatedApplications = applications.map((application) =>
-        application.id === applicationId ? { ...formValues, id: applicationId } : application,
+      setApplications((currentApplications) =>
+        currentApplications.map((application) =>
+          application.id === applicationId ? { ...formValues, id: applicationId } : application,
+        ),
       );
-      setApplications(updatedApplications);
     } else {
       const newApplication = { ...formValues, id: `app-${Date.now()}` };
-      setApplications([...applications, newApplication]);
+      setApplications((currentApplications) => [...currentApplications, newApplication]);
     }
 
     setLocation('/applications');
